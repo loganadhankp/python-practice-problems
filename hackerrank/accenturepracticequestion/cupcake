@@ -1,0 +1,38 @@
+# Sum of Cupcakes (>= 5)
+
+## 🧩 Problem
+You are given:
+- An integer N (number of transactions)
+- An array A of size N representing cupcakes sold per transaction
+
+Task:
+Find the **sum of cupcakes** from transactions where **5 or more cupcakes were sold**.
+
+If no such transaction exists, return 0.
+
+---
+
+## 💡 Approach
+
+1. Read input values (N and array A)
+2. Initialize a variable `summ = 0`
+3. Loop through each element in the array
+4. Check condition:
+   - If value is **greater than or equal to 5**, add it to `summ`
+5. Print the final sum
+
+---
+
+## ✅ Code
+
+```python
+N = int(input())
+A = list(map(int, input().split()))
+
+summ = 0
+
+for i in range(N):
+    if A[i] >= 5:
+        summ += A[i]
+
+print(summ)
