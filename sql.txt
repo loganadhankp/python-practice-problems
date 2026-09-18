@@ -1,0 +1,111 @@
+
+mysql> select * from student;
++------+-------+------+
+| id   | name  | age  |
++------+-------+------+
+|  101 | loga  |   20 |
+|  102 | hari  |   20 |
+|  105 | ravi  |   21 |
+|  103 | kumar |   22 |
+|  104 | ajay  |   19 |
++------+-------+------+
+5 rows in set (0.01 sec)
+
+mysql> drop table student;
+Query OK, 0 rows affected (0.14 sec)
+
+mysql>  create table student(id int primary key,name varchar(10),age int,city varchar(10) default "bangalore");
+Query OK, 0 rows affected (0.06 sec)
+mysql> alter table student add aadhar bigint;
+Query OK, 0 rows affected (0.14 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc table student;
++----+-------------+---------+------------+------+---------------+------+---------+------+------+----------+-------+
+| id | select_type | table   | partitions | type | possible_keys | key  | key_len | ref  | rows | filtered | Extra |
++----+-------------+---------+------------+------+---------------+------+---------+------+------+----------+-------+
+|  1 | SIMPLE      | student | NULL       | ALL  | NULL          | NULL | NULL    | NULL |    1 |   100.00 | NULL  |
++----+-------------+---------+------------+------+---------------+------+---------+------+------+----------+-------+
+1 row in set, 1 warning (0.01 sec)
+
+mysql> desc student;
++--------+-------------+------+-----+-----------+-------+
+| Field  | Type        | Null | Key | Default   | Extra |
++--------+-------------+------+-----+-----------+-------+
+| id     | int         | NO   | PRI | NULL      |       |
+| name   | varchar(10) | YES  |     | NULL      |       |
+| age    | int         | YES  |     | NULL      |       |
+| city   | varchar(10) | YES  |     | bangalore |       |
+| aadhar | bigint      | YES  |     | NULL      |       |
++--------+-------------+------+-----+-----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table student add aadhar bigint unique;
+ERROR 1060 (42S21): Duplicate column name 'aadhar'
+mysql> alter table student add  unique(aadhar);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++--------+-------------+------+-----+-----------+-------+
+| Field  | Type        | Null | Key | Default   | Extra |
++--------+-------------+------+-----+-----------+-------+
+| id     | int         | NO   | PRI | NULL      |       |
+| name   | varchar(10) | YES  |     | NULL      |       |
+| age    | int         | YES  |     | NULL      |       |
+| city   | varchar(10) | YES  |     | bangalore |       |
+| aadhar | bigint      | YES  | UNI | NULL      |       |
++--------+-------------+------+-----+-----------+-------+
+5 rows in set (0.01 sec)
+
+mysql> alter table student modify name varchar(10)not null;
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++--------+-------------+------+-----+-----------+-------+
+| Field  | Type        | Null | Key | Default   | Extra |
++--------+-------------+------+-----+-----------+-------+
+| id     | int         | NO   | PRI | NULL      |       |
+| name   | varchar(10) | NO   |     | NULL      |       |
+| age    | int         | YES  |     | NULL      |       |
+| city   | varchar(10) | YES  |     | bangalore |       |
+| aadhar | bigint      | YES  | UNI | NULL      |       |
++--------+-------------+------+-----+-----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> insert into student values(102,'ravi',21,'bangalore',123456789012);
+Query OK, 1 row affected (0.05 sec)
+
+mysql> insert into student values(101,'ravi',20,'bangalore',123456789019);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(103,'loga',20,'bangalore',123456789018);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from students;
+ERROR 1146 (42S02): Table 'college.students' doesn't exist
+mysql> select * from student;
++-----+------+------+-----------+--------------+
+| id  | name | age  | city      | aadhar       |
++-----+------+------+-----------+--------------+
+| 101 | ravi |   20 | bangalore | 123456789019 |
+| 102 | ravi |   21 | bangalore | 123456789012 |
+| 103 | loga |   20 | bangalore | 123456789018 |
++-----+------+------+-----------+--------------+
+3 rows in set (0.00 sec)
+mysql> ALTER TABLE student
+    -> MODIFY id INT NOT NULL AUTO_INCREMENT;
+mysql> insert into student (name,aadhar)  values ("loga",123456789012),("vinayal",123456789013),("abishek",123456789014);INSERT INTO student (name, aadhar);
+mysql> select * from student;
++-----+---------+------+-----------+--------------+
+| id  | name    | age  | city      | aadhar       |
++-----+---------+------+-----------+--------------+
+| 101 | ravi    |   20 | bangalore | 123456789019 |
+| 102 | ravi    |   21 | bangalore | 123456789012 |
+| 103 | loga    |   20 | bangalore | 123456789018 |
+| 110 | loga    | NULL | bangalore | 987654321001 |
+| 111 | vinayal | NULL | bangalore | 987654321002 |
+| 112 | abishek | NULL | bangalore | 987654321003 |
++-----+---------+------+-----------+--------------+
+6 rows in set (0.07 sec)

@@ -1,0 +1,23 @@
+nums=[3,9,2,1,7]
+k=3
+a=[]
+for i in range(len(nums)):
+    count=0
+    for j in range(len(nums)-k+1):
+        sub=nums[j:j+k]
+        if nums[i] in sub:
+            count+=1
+    a.append(count)
+min_count=1
+minn=[]
+for i in range(len(a)):
+    if a[i]<=min_count:
+        minn.append(i)
+minnn=nums[minn[0]]
+for i in minn:
+    if nums[i]>minnn:
+        minnn=nums[i]
+
+print(a)
+print(minn)
+print(minnn)
